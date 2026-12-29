@@ -8,8 +8,8 @@
 
 'use strict';
 
+var fs = require('fs');
 var async = require('async');
-var rimraf = require('rimraf').rimraf;
 
 module.exports = function(grunt) {
 
@@ -36,11 +36,12 @@ module.exports = function(grunt) {
     if (options['no-write']) {
       return done();
     }
-    rimraf(filepath).then(function() {
+    fs.rm(filepath, { recursive: true, force: true, maxRetries: 3 }, function(err) {
+      if (err) {
+        grunt.log.error();
+        grunt.fail.warn('Unable to delete "' + filepath + '" file (' + err.message + ').', err);
+      }
       done();
-    }).catch(function(err) {
-      grunt.log.error();
-      grunt.fail.warn('Unable to delete "' + filepath + '" file (' + err.message + ').', err);
     });
   }
 

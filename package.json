@@ -16,8 +16,7 @@
     "test": "grunt test"
   },
   "dependencies": {
-    "async": "^3.2.4",
-    "rimraf": "^5.0.7"
+    "async": "^3.2.4"
   },
   "devDependencies": {
     "dir-compare": "^4.0.0",
@@ -37,8 +36,7 @@
     "delete",
     "del",
     "rm",
-    "rmrf",
-    "rimraf"
+    "rmrf"
   ],
   "files": [
     "tasks"
